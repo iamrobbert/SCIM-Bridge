@@ -10,7 +10,7 @@ Entra provisioning ──SCIM 2.0──▶ ScimBridge.Core ──IUserConnector 
                                   paging, errors, logging)
 ```
 
-It also works the other way: a connector can import users from a source, such as an HR system, into Entra on a schedule. See [docs/inbound-provisioning.md](docs/inbound-provisioning.md). The [CSV connector](https://github.com/iamrobbert/SCIM-Bridge.Connector.CSV-Inbound) does this for a CSV file.
+It also works the other way: a connector can import users from a source, such as an HR system, into Entra on a schedule. See [docs/inbound-provisioning.md](docs/inbound-provisioning.md).
 
 **Documentation:** [docs/](docs/README.md) covers the architecture, connecting Entra, configuration, SCIM support, writing and testing a connector.
 
