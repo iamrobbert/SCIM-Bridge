@@ -31,4 +31,3 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: docker build -f hosts/ScimBridge.Host.InMemory/Dockerfile -t scim-bridge-inmemory .
-      - run: docker build -f hosts/ScimBridge.Host.Csv/Dockerfile -t scim-bridge-csv .

@@ -1,11 +1,9 @@
 <Solution>
   <Folder Name="/hosts/">
-    <Project Path="hosts/ScimBridge.Host.Csv/ScimBridge.Host.Csv.csproj" />
     <Project Path="hosts/ScimBridge.Host.InMemory/ScimBridge.Host.InMemory.csproj" />
   </Folder>
   <Folder Name="/src/">
     <Project Path="src/ScimBridge.Abstractions/ScimBridge.Abstractions.csproj" />
-    <Project Path="src/ScimBridge.Connectors.Csv/ScimBridge.Connectors.Csv.csproj" />
     <Project Path="src/ScimBridge.Connectors.InMemory/ScimBridge.Connectors.InMemory.csproj" />
     <Project Path="src/ScimBridge.Core/ScimBridge.Core.csproj" />
     <Project Path="src/ScimBridge.TestKit/ScimBridge.TestKit.csproj" />

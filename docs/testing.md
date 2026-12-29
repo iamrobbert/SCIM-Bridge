@@ -29,7 +29,7 @@ The repository uses xUnit v3 on Microsoft.Testing.Platform (set in `global.json`
 | `WorkloadIdentityFederationTests.cs` | The token endpoint and assertion checks. |
 | `InMemoryConformanceTests.cs` | The reference connector running the conformance suite. |
 | `InboundTests.cs` | The import into Entra against a stand-in for its endpoint: batches, throttling, retries, failures, the schedule and the settings. |
-| `CsvConnectorTests.cs`, `ImporterConformanceTests.cs` | Reading the CSV file, and the import conformance suite. |
+| `ImporterConformanceTests.cs` | The reference connector running the import conformance suite. |
 
 On Windows, **Smart App Control** can block freshly built test assemblies from loading, and the test run fails before any test starts. Run the tests in CI, WSL, a dev container or another machine rather than turning that protection off.
 

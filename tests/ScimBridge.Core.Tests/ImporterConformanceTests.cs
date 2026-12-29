@@ -1,5 +1,3 @@
-using Microsoft.Extensions.Options;
-using ScimBridge.Connectors.Csv;
 using ScimBridge.Connectors.InMemory;
 using ScimBridge.TestKit;
 
@@ -18,11 +16,4 @@ public class InMemoryImporterConformanceTests : UserImporterConformanceTests
         }
         return _connector;
     }
-}
-
-/// <summary>Runs on the sample file, so that keeps matching the connector.</summary>
-public class CsvImporterConformanceTests : UserImporterConformanceTests
-{
-    protected override ValueTask<IUserImporter> CreateUserImporterAsync() => ValueTask.FromResult<IUserImporter>(
-        new CsvConnector(Options.Create(new CsvOptions { Path = Path.Combine(AppContext.BaseDirectory, "users.csv") })));
 }
