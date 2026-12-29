@@ -46,6 +46,7 @@ The packages share one [SemVer](https://semver.org) version, which follows from 
 |---|---|
 | `src/ScimBridge.Abstractions`, `src/ScimBridge.Core`, `src/ScimBridge.TestKit` | The packages above. |
 | `templates/ScimBridge.Templates` | The `dotnet new` template. |
+| `templates/template-repository` | What the [connector template repository](https://github.com/iamrobbert/SCIM-Bridge.Connector.Template) has on top of that, such as the rename script. |
 | `src/ScimBridge.Connectors.InMemory` | Reference connector; passes the conformance suite. Holds state, so not for production. |
 | `bruno/` | Bruno collection for the SCIM API: discovery, Users and Groups CRUD, filters, PATCH and errors, with tests. Re-runnable against the in-memory host. |
 | `hosts/ScimBridge.Host.InMemory` | A bridge with no real target, for trying Entra provisioning and demos. Dockerfile, compose file and a `requests.http` to click through. One replica only; data is lost on restart. |

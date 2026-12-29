@@ -36,6 +36,16 @@ Don't edit the version by hand. A version on nuget.org can be hidden but never r
 
 GitHub doesn't run CI on the release pull request, because a workflow opened it. The tests run again before anything is published.
 
+### Connector template repository
+
+[SCIM-Bridge.Connector.Template](https://github.com/iamrobbert/SCIM-Bridge.Connector.Template) is generated from `templates/`, so make changes here and not there. After a release, once nuget.org lists the new version, generate the files into an empty directory and commit them there:
+
+```bash
+templates/generate-template-repository.sh <empty directory>
+```
+
+CI runs `templates/test-rename.sh`, which checks that the template repository with a new name gives the same files as `dotnet new`.
+
 ### One-time setup
 
 - **nuget.org:** under your user name, Trusted Publishing, add a policy with this repository's owner and name, workflow file `release.yml` and environment `nuget`.

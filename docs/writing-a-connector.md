@@ -4,6 +4,18 @@ A connector maps SCIM users and groups onto one target system's API. The core do
 
 ## 1. Create the solution
 
+There are two ways to start, and both give you the same files. Use your target's name instead of `Acme`: letters and digits only, because it becomes part of class names and settings.
+
+**On GitHub:** open the [connector template](https://github.com/iamrobbert/SCIM-Bridge.Connector.Template), click **Use this template**, clone your new repository and name the connector:
+
+```bash
+dotnet run rename.cs Acme
+```
+
+This also removes the template's own license, so add yours. Then commit the result.
+
+**On your computer:**
+
 ```bash
 dotnet new install ScimBridge.Templates
 dotnet new scimbridge-connector -n Acme
