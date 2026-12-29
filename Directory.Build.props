@@ -12,7 +12,7 @@
   <PropertyGroup>
     <IsPackable>false</IsPackable>
     <!-- The release workflow updates this. See CONTRIBUTING.md. -->
-    <VersionPrefix>0.0.1</VersionPrefix> <!-- x-release-please-version -->
+    <VersionPrefix>0.0.2</VersionPrefix> <!-- x-release-please-version -->
     <Authors>Robbert</Authors>
     <Copyright>Copyright (c) Robbert</Copyright>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
