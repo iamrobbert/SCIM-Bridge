@@ -1,0 +1,17 @@
+meta {
+  name: Delete group
+  type: http
+  seq: 13
+}
+
+delete {
+  url: {{baseUrl}}/Groups/{{groupId}}
+  body: none
+  auth: inherit
+}
+
+tests {
+  test("status is 204", function () {
+    expect(res.status).to.equal(204);
+  });
+}

@@ -1,0 +1,17 @@
+meta {
+  name: Clean up member 1
+  type: http
+  seq: 15
+}
+
+delete {
+  url: {{baseUrl}}/Users/{{member1}}
+  body: none
+  auth: inherit
+}
+
+tests {
+  test("status is 204", function () {
+    expect(res.status).to.equal(204);
+  });
+}

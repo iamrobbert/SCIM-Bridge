@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <PackageType>Template</PackageType>
+    <PackageId>ScimBridge.Templates</PackageId>
+    <Description>dotnet new template for a SCIM Bridge connector: connector library, container host with Dockerfile, and conformance tests.</Description>
+    <PackageTags>scim;entra;provisioning;template;dotnet-new</PackageTags>
+    <IncludeContentInPack>true</IncludeContentInPack>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <NoDefaultExcludes>true</NoDefaultExcludes>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnablePackageValidation>false</EnablePackageValidation>
+    <IncludeSymbols>false</IncludeSymbols>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);NU5128</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="content/**/*" Exclude="content/**/bin/**;content/**/obj/**;content/scimbridge-connector/.template.config/template.json" Pack="true" PackagePath="content" />
+    <Compile Remove="**/*" />
+  </ItemGroup>
+
+  <!-- Stamp the package version into the template, so new connectors reference matching SCIM Bridge packages. -->
+  <Target Name="StampTemplateVersion" BeforeTargets="_GetPackageFiles">
+    <PropertyGroup>
+      <_TemplateJson>$([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)/content/scimbridge-connector/.template.config/template.json'))</_TemplateJson>
+      <_StampedJson>$(_TemplateJson.Replace('0.0.0-scimbridge', '$(PackageVersion)'))</_StampedJson>
+      <_StampedPath>$(IntermediateOutputPath)template/template.json</_StampedPath>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(_StampedPath)" Lines="$(_StampedJson)" Overwrite="true" />
+    <ItemGroup>
+      <Content Include="$(_StampedPath)" Pack="true" PackagePath="content/scimbridge-connector/.template.config/template.json" />
+    </ItemGroup>
+  </Target>
+</Project>

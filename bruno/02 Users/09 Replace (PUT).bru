@@ -1,0 +1,36 @@
+meta {
+  name: Replace (PUT)
+  type: http
+  seq: 9
+}
+
+put {
+  url: {{baseUrl}}/Users/{{userId}}
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/scim+json
+}
+
+body:json {
+  {
+    "schemas": ["urn:ietf:params:scim:schemas:core:2.0:User"],
+    "externalId": "{{externalId}}",
+    "userName": "{{userName}}",
+    "active": true,
+    "displayName": "Alice Replaced",
+    "emails": [ { "type": "work", "primary": true, "value": "{{userName}}" } ]
+  }
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("replaced", function () {
+    expect(res.body.displayName).to.equal("Alice Replaced");
+  });
+}

@@ -1,0 +1,33 @@
+# Dependabot opens pull requests for outdated packages; it never merges them itself.
+version: 2
+updates:
+  # The projects in ScimBridge.slnx. The connector template is not in the solution, so it is updated by hand.
+  - package-ecosystem: nuget
+    directory: /
+    commit-message:
+      prefix: "build(deps)"
+    schedule:
+      interval: weekly
+    groups:
+      # One pull request for all minor and patch updates. Major updates each get their own.
+      nuget-minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # These follow the .NET version, so their major version moves together with TargetFramework.
+      - dependency-name: Microsoft.AspNetCore.*
+        update-types: ["version-update:semver-major"]
+      - dependency-name: Microsoft.Extensions.*
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    commit-message:
+      prefix: "ci(deps)"
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns: ["*"]
+
+  # No docker entry: the 10.0 image tags already get patches on every build,
+  # and the only update Dependabot could offer is the next .NET version.

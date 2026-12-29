@@ -1,0 +1,33 @@
+meta {
+  name: Malformed JSON
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/Users
+  body: text
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/scim+json
+}
+
+body:text {
+  { not json
+}
+
+tests {
+  test("status is 400", function () {
+    expect(res.status).to.equal(400);
+  });
+
+  test("scimType is invalidSyntax", function () {
+    expect(res.body.scimType).to.equal("invalidSyntax");
+  });
+
+  test("correlation id header", function () {
+    expect(res.headers["x-correlation-id"]).to.be.a("string");
+  });
+}

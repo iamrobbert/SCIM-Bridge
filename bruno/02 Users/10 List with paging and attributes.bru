@@ -1,0 +1,35 @@
+meta {
+  name: List with paging and attributes
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/Users?startIndex=1&count=10&attributes=userName,active
+  body: none
+  auth: inherit
+}
+
+params:query {
+  startIndex: 1
+  count: 10
+  attributes: userName,active
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("list response", function () {
+    expect(res.body.schemas).to.include("urn:ietf:params:scim:api:messages:2.0:ListResponse");
+  });
+
+  test("Resources with capital R", function () {
+    expect(res.body).to.have.property('Resources');
+  });
+
+  test("only asked attributes", function () {
+    res.body.Resources.forEach(u => expect(u.emails).to.be.undefined);
+  });
+}

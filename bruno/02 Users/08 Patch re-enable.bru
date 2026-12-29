@@ -1,0 +1,32 @@
+meta {
+  name: Patch re-enable
+  type: http
+  seq: 8
+}
+
+patch {
+  url: {{baseUrl}}/Users/{{userId}}
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/scim+json
+}
+
+body:json {
+  {
+    "schemas": ["urn:ietf:params:scim:api:messages:2.0:PatchOp"],
+    "Operations": [ { "op": "Replace", "path": "active", "value": "True" } ]
+  }
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("enabled", function () {
+    expect(res.body.active).to.equal(true);
+  });
+}

@@ -1,0 +1,21 @@
+meta {
+  name: User shows group membership
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{baseUrl}}/Users/{{member2}}
+  body: none
+  auth: inherit
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("in the group", function () {
+    expect(res.body.groups.map(g => g.value)).to.include(bru.getVar("groupId"));
+  });
+}

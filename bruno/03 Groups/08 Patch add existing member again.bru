@@ -1,0 +1,32 @@
+meta {
+  name: Patch add existing member again
+  type: http
+  seq: 8
+}
+
+patch {
+  url: {{baseUrl}}/Groups/{{groupId}}
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/scim+json
+}
+
+body:json {
+  {
+    "schemas": ["urn:ietf:params:scim:api:messages:2.0:PatchOp"],
+    "Operations": [ { "op": "Add", "path": "members", "value": [ { "value": "{{member2}}" } ] } ]
+  }
+}
+
+tests {
+  test("status is 204", function () {
+    expect(res.status).to.equal(204);
+  });
+}
+
+docs {
+  Membership changes are idempotent because Entra retries.
+}

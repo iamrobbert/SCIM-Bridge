@@ -1,0 +1,17 @@
+meta {
+  name: Get deleted group
+  type: http
+  seq: 14
+}
+
+get {
+  url: {{baseUrl}}/Groups/{{groupId}}
+  body: none
+  auth: inherit
+}
+
+tests {
+  test("status is 404", function () {
+    expect(res.status).to.equal(404);
+  });
+}

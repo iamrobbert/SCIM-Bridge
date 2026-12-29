@@ -1,0 +1,33 @@
+meta {
+  name: Find by userName (case-insensitive)
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/Users?filter=userName eq "{{userNameUpper}}"
+  body: none
+  auth: inherit
+}
+
+params:query {
+  filter: userName eq "{{userNameUpper}}"
+}
+
+script:pre-request {
+  bru.setVar("userNameUpper", bru.getVar("userName").toUpperCase());
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("one match", function () {
+    expect(res.body.totalResults).to.equal(1);
+  });
+
+  test("right user", function () {
+    expect(res.body.Resources[0].id).to.equal(bru.getVar("userId"));
+  });
+}

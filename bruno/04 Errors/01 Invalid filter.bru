@@ -1,0 +1,25 @@
+meta {
+  name: Invalid filter
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/Users?filter=userName eq
+  body: none
+  auth: inherit
+}
+
+params:query {
+  filter: userName eq
+}
+
+tests {
+  test("status is 400", function () {
+    expect(res.status).to.equal(400);
+  });
+
+  test("scimType is invalidFilter", function () {
+    expect(res.body.scimType).to.equal("invalidFilter");
+  });
+}

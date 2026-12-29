@@ -1,0 +1,34 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - run: dotnet build -c Release
+      - run: dotnet test -c Release --no-build
+      # Packing runs package validation, which catches breaking API changes once a baseline is set.
+      - run: dotnet pack -c Release --no-build -o artifacts
+      - uses: actions/upload-artifact@v7
+        with:
+          name: packages
+          path: artifacts/*
+
+  image:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -f hosts/ScimBridge.Host.InMemory/Dockerfile -t scim-bridge-inmemory .
+      - run: docker build -f hosts/ScimBridge.Host.Csv/Dockerfile -t scim-bridge-csv .

@@ -1,0 +1,46 @@
+meta {
+  name: Create again conflicts
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/Users
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/scim+json
+}
+
+body:json {
+  {
+    "schemas": [
+      "urn:ietf:params:scim:schemas:core:2.0:User",
+      "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User"
+    ],
+    "externalId": "{{externalId}}",
+    "userName": "{{userName}}",
+    "active": true,
+    "displayName": "Alice Example",
+    "name": { "givenName": "Alice", "familyName": "Example", "formatted": "Alice Example" },
+    "emails": [ { "type": "work", "primary": true, "value": "{{userName}}" } ],
+    "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User": { "department": "Sales" },
+    "roles": [ { "primary": "True", "type": "WindowsAzureActiveDirectoryRole", "value": "User" } ]
+  }
+}
+
+tests {
+  test("status is 409", function () {
+    expect(res.status).to.equal(409);
+  });
+
+  test("scimType is uniqueness", function () {
+    expect(res.body.scimType).to.equal("uniqueness");
+  });
+}
+
+docs {
+  Entra retries creates; a duplicate must be 409 so it switches to matching.
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "Robbert",
+  "classifications": ["Web", "SCIM", "Entra", "Provisioning"],
+  "identity": "ScimBridge.Connector.Template",
+  "name": "SCIM Bridge connector",
+  "shortName": "scimbridge-connector",
+  "description": "A SCIM Bridge connector for a target system: connector library, container host with Dockerfile, and conformance tests.",
+  "tags": { "language": "C#", "type": "solution" },
+  "sourceName": "MyTarget",
+  "preferNameDirectory": true,
+  "symbols": {
+    "ScimBridgeVersion": {
+      "type": "parameter",
+      "datatype": "text",
+      "description": "Version of the SCIM Bridge packages to reference.",
+      "defaultValue": "0.0.0-scimbridge",
+      "replaces": "SCIMBRIDGE_VERSION"
+    }
+  },
+  "sources": [ { "modifiers": [] } ]
+}

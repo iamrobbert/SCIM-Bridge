@@ -1,0 +1,20 @@
+auth {
+  mode: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  # SCIM Bridge
+
+  Exercises the SCIM API the way Entra ID's provisioning service does.
+
+  1. Start the in-memory host: `dotnet run --project hosts/ScimBridge.Host.InMemory`
+  2. Pick the **InMemory (local)** environment.
+  3. Run the collection (or a folder) with the Runner. Each folder creates what it needs
+     with unique names and cleans up after itself, so it can run repeatedly.
+
+  CLI: `cd bruno && npx @usebruno/cli run --env "InMemory (local)"`
+}

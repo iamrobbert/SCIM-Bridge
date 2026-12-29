@@ -1,0 +1,25 @@
+meta {
+  name: ServiceProviderConfig
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/ServiceProviderConfig
+  body: none
+  auth: inherit
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("patch supported", function () {
+    expect(res.body.patch.supported).to.equal(true);
+  });
+
+  test("content type is SCIM", function () {
+    expect(res.headers["content-type"]).to.contain("application/scim+json");
+  });
+}

@@ -1,0 +1,29 @@
+meta {
+  name: Missing userName
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/Users
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/scim+json
+}
+
+body:json {
+  { "schemas": ["urn:ietf:params:scim:schemas:core:2.0:User"], "displayName": "No userName" }
+}
+
+tests {
+  test("status is 400", function () {
+    expect(res.status).to.equal(400);
+  });
+
+  test("scimType is invalidValue", function () {
+    expect(res.body.scimType).to.equal("invalidValue");
+  });
+}

@@ -1,0 +1,38 @@
+meta {
+  name: Create member 1
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/Users
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/scim+json
+}
+
+body:json {
+  {
+    "schemas": ["urn:ietf:params:scim:schemas:core:2.0:User"],
+    "userName": "member.1.{{groupRun}}@example.com",
+    "displayName": "Member 1",
+    "active": true
+  }
+}
+
+script:pre-request {
+  if (!bru.getVar("groupRun")) bru.setVar("groupRun", Date.now().toString(36));
+}
+
+script:post-response {
+  bru.setVar("member1", res.body.id);
+}
+
+tests {
+  test("status is 201", function () {
+    expect(res.status).to.equal(201);
+  });
+}

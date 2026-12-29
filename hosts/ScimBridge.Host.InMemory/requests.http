@@ -1,0 +1,48 @@
+# Try the in-memory bridge from Visual Studio, Rider or VS Code (REST Client).
+# Start it with: dotnet run --project hosts/ScimBridge.Host.InMemory
+@base = http://localhost:5080/scim/v2
+@token = dev-token
+
+### Entra's matching query
+GET {{base}}/Users?filter=userName eq "alice@example.com"
+Authorization: Bearer {{token}}
+
+### Create a user
+POST {{base}}/Users
+Authorization: Bearer {{token}}
+Content-Type: application/scim+json
+
+{
+  "schemas": ["urn:ietf:params:scim:schemas:core:2.0:User"],
+  "externalId": "00000000-0000-0000-0000-000000000001",
+  "userName": "alice@example.com",
+  "active": true,
+  "displayName": "Alice Example",
+  "name": { "givenName": "Alice", "familyName": "Example" },
+  "emails": [ { "type": "work", "primary": true, "value": "alice@example.com" } ]
+}
+
+### List users
+GET {{base}}/Users
+Authorization: Bearer {{token}}
+
+### Disable a user the way Entra does (replace the id)
+PATCH {{base}}/Users/REPLACE-WITH-ID
+Authorization: Bearer {{token}}
+Content-Type: application/scim+json
+
+{
+  "schemas": ["urn:ietf:params:scim:api:messages:2.0:PatchOp"],
+  "Operations": [ { "op": "Replace", "path": "active", "value": "False" } ]
+}
+
+### Create a group
+POST {{base}}/Groups
+Authorization: Bearer {{token}}
+Content-Type: application/scim+json
+
+{ "schemas": ["urn:ietf:params:scim:schemas:core:2.0:Group"], "displayName": "Sales", "members": [] }
+
+### Discovery
+GET {{base}}/ServiceProviderConfig
+Authorization: Bearer {{token}}

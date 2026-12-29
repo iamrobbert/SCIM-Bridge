@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>In-memory connector for tests and local development. Not for production: it holds state.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ScimBridge.Abstractions\ScimBridge.Abstractions.csproj" />
+  </ItemGroup>
+</Project>

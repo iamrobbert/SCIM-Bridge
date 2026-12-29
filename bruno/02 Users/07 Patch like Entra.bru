@@ -1,0 +1,55 @@
+meta {
+  name: Patch like Entra
+  type: http
+  seq: 7
+}
+
+patch {
+  url: {{baseUrl}}/Users/{{userId}}
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/scim+json
+}
+
+body:json {
+  {
+    "schemas": ["urn:ietf:params:scim:api:messages:2.0:PatchOp"],
+    "Operations": [
+      { "op": "Replace", "path": "displayName", "value": "Alice A. Example" },
+      { "op": "Replace", "path": "name.familyName", "value": "Anderson" },
+      { "op": "Replace", "path": "emails[type eq \"work\"].value", "value": "alice.anderson@example.com" },
+      { "op": "Replace", "path": "active", "value": "False" },
+      { "op": "Add", "path": "urn:ietf:params:scim:schemas:extension:acme:2.0:User:CostCode", "value": "CC-2" }
+    ]
+  }
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("disabled", function () {
+    expect(res.body.active).to.equal(false);
+  });
+
+  test("renamed", function () {
+    expect(res.body.displayName).to.equal("Alice A. Example");
+  });
+
+  test("email updated", function () {
+    expect(res.body.emails[0].value).to.equal("alice.anderson@example.com");
+  });
+
+  test("custom extension attribute updated", function () {
+    expect(res.body["urn:ietf:params:scim:schemas:extension:acme:2.0:User"].CostCode).to.equal("CC-2");
+  });
+}
+
+docs {
+  Entra sends booleans as strings, updates emails through a filtered path, and addresses custom
+  extension attributes with a path ending in the attribute name.
+}

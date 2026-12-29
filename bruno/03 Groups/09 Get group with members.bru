@@ -1,0 +1,21 @@
+meta {
+  name: Get group with members
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/Groups/{{groupId}}
+  body: none
+  auth: inherit
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("members 2 and 3", function () {
+    expect(res.body.members.map(m => m.value)).to.have.members([bru.getVar("member2"), bru.getVar("member3")]);
+  });
+}

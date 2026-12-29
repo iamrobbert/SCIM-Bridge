@@ -1,0 +1,21 @@
+meta {
+  name: Get deleted user
+  type: http
+  seq: 13
+}
+
+get {
+  url: {{baseUrl}}/Users/{{userId}}
+  body: none
+  auth: inherit
+}
+
+tests {
+  test("status is 404", function () {
+    expect(res.status).to.equal(404);
+  });
+
+  test("SCIM error", function () {
+    expect(res.body.schemas).to.include("urn:ietf:params:scim:api:messages:2.0:Error");
+  });
+}

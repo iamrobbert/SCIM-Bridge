@@ -1,0 +1,17 @@
+meta {
+  name: No token is rejected
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/Users
+  body: none
+  auth: none
+}
+
+tests {
+  test("status is 401", function () {
+    expect(res.status).to.equal(401);
+  });
+}

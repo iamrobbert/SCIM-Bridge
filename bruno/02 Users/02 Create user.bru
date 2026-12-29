@@ -1,0 +1,66 @@
+meta {
+  name: Create user
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/Users
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/scim+json
+}
+
+body:json {
+  {
+    "schemas": [
+      "urn:ietf:params:scim:schemas:core:2.0:User",
+      "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User",
+      "urn:ietf:params:scim:schemas:extension:acme:2.0:User"
+    ],
+    "externalId": "{{externalId}}",
+    "userName": "{{userName}}",
+    "active": true,
+    "displayName": "Alice Example",
+    "name": { "givenName": "Alice", "familyName": "Example", "formatted": "Alice Example" },
+    "emails": [ { "type": "work", "primary": true, "value": "{{userName}}" } ],
+    "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User": { "department": "Sales" },
+    "urn:ietf:params:scim:schemas:extension:acme:2.0:User": { "CostCode": "CC-1" },
+    "roles": [ { "primary": "True", "type": "WindowsAzureActiveDirectoryRole", "value": "User" } ]
+  }
+}
+
+script:post-response {
+  bru.setVar("userId", res.body.id);
+}
+
+tests {
+  test("status is 201", function () {
+    expect(res.status).to.equal(201);
+  });
+
+  test("has id", function () {
+    expect(res.body.id).to.be.a('string').and.not.empty;
+  });
+
+  test("Location header", function () {
+    expect(res.headers.location).to.contain(res.body.id);
+  });
+
+  test("no password returned", function () {
+    expect(res.body.password).to.be.undefined;
+  });
+
+  test("custom extension accepted and returned", function () {
+    expect(res.body["urn:ietf:params:scim:schemas:extension:acme:2.0:User"].CostCode).to.equal("CC-1");
+    expect(res.body.schemas).to.include("urn:ietf:params:scim:schemas:extension:acme:2.0:User");
+  });
+}
+
+docs {
+  The acme extension stands for custom attributes an Entra admin adds. The bridge accepts them whatever
+  the connector declares; the connector decides what to store (the in-memory one stores everything).
+}

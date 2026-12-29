@@ -1,0 +1,30 @@
+meta {
+  name: Find by displayName without members
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/Groups?excludedAttributes=members&filter=displayName eq "{{groupName}}"
+  body: none
+  auth: inherit
+}
+
+params:query {
+  excludedAttributes: members
+  filter: displayName eq "{{groupName}}"
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("one match", function () {
+    expect(res.body.totalResults).to.equal(1);
+  });
+
+  test("members left out", function () {
+    expect(res.body.Resources[0].members).to.be.undefined;
+  });
+}

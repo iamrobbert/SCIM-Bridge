@@ -1,0 +1,37 @@
+meta {
+  name: Replace (PUT) members
+  type: http
+  seq: 12
+}
+
+put {
+  url: {{baseUrl}}/Groups/{{groupId}}
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/scim+json
+}
+
+body:json {
+  {
+    "schemas": ["urn:ietf:params:scim:schemas:core:2.0:Group"],
+    "displayName": "{{groupName}} EMEA",
+    "members": [ { "value": "{{member1}}" } ]
+  }
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("only member 1", function () {
+    expect(res.body.members.map(m => m.value)).to.deep.equal([bru.getVar("member1")]);
+  });
+
+  test("renamed", function () {
+    expect(res.body.displayName).to.equal(`${bru.getVar("groupName")} EMEA`);
+  });
+}

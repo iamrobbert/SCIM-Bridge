@@ -1,0 +1,36 @@
+meta {
+  name: Find by userName (not there yet)
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/Users?filter=userName eq "{{userName}}"
+  body: none
+  auth: inherit
+}
+
+params:query {
+  filter: userName eq "{{userName}}"
+}
+
+script:pre-request {
+  // Unique per run, so the collection can run repeatedly against the same host.
+  const run = Date.now().toString(36);
+  bru.setVar("userName", `alice.${run}@example.com`);
+  bru.setVar("externalId", `entra-${run}`);
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("no match", function () {
+    expect(res.body.totalResults).to.equal(0);
+  });
+}
+
+docs {
+  Entra's first call for every user: check whether it already exists.
+}

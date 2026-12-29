@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <OutputType>Exe</OutputType>
+    <NoWarn>$(NoWarn);xUnit1051</NoWarn>
+    <!-- Windows needs ICU to know time zones by names like Europe/Amsterdam. -->
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" Version="4.0.3" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.15" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\ScimBridge.Core\ScimBridge.Core.csproj" />
+    <ProjectReference Include="..\..\src\ScimBridge.Connectors.Csv\ScimBridge.Connectors.Csv.csproj" />
+    <ProjectReference Include="..\..\src\ScimBridge.Connectors.InMemory\ScimBridge.Connectors.InMemory.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\ScimBridge.TestKit\ScimBridge.TestKit.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\deploy\csv\users.csv" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,12 @@
+# The in-memory bridge, for trying Entra provisioning or demos without a real target.
+# Exactly one replica: data lives in the container's memory and is lost on restart.
+#   SCIM_TOKEN=$(openssl rand -base64 48) docker compose -f docker-compose.inmemory.yml up --build
+services:
+  scim-bridge-inmemory:
+    build:
+      context: ..
+      dockerfile: hosts/ScimBridge.Host.InMemory/Dockerfile
+    environment:
+      Scim__Auth__BearerTokens__0: ${SCIM_TOKEN:?Set SCIM_TOKEN to the secret Entra will send}
+    ports:
+      - "8090:8080"

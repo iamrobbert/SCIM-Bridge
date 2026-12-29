@@ -1,0 +1,25 @@
+meta {
+  name: Enterprise User schema
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/Schemas/urn:ietf:params:scim:schemas:extension:enterprise:2.0:User
+  body: none
+  auth: inherit
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("has the enterprise attributes", function () {
+    expect(res.body.attributes.map(a => a.name)).to.include.members(["employeeNumber", "department", "manager"]);
+  });
+}
+
+docs {
+  One schema by URN. Returns 404 for a schema the connector does not declare.
+}

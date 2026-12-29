@@ -1,0 +1,36 @@
+meta {
+  name: Schemas
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/Schemas
+  body: none
+  auth: inherit
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("RFC 7643 defaults: User, enterprise User, Group", function () {
+    expect(res.body.Resources.map(s => s.id)).to.include.members([
+      "urn:ietf:params:scim:schemas:core:2.0:User",
+      "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User",
+      "urn:ietf:params:scim:schemas:core:2.0:Group"
+    ]);
+  });
+
+  test("userName is required and unique", function () {
+    const user = res.body.Resources.find(s => s.id === "urn:ietf:params:scim:schemas:core:2.0:User");
+    const userName = user.attributes.find(a => a.name === "userName");
+    expect(userName.required).to.equal(true);
+    expect(userName.uniqueness).to.equal("server");
+  });
+}
+
+docs {
+  Lists what the connector declares. A connector lists only what it stores, so some leave out roles or addresses.
+}

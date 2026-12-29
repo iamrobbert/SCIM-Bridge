@@ -1,0 +1,21 @@
+meta {
+  name: Clean up member 3
+  type: http
+  seq: 17
+}
+
+delete {
+  url: {{baseUrl}}/Users/{{member3}}
+  body: none
+  auth: inherit
+}
+
+script:post-response {
+  bru.setVar("groupRun", "");
+}
+
+tests {
+  test("status is 204", function () {
+    expect(res.status).to.equal(204);
+  });
+}

@@ -1,0 +1,31 @@
+meta {
+  name: Patch add and remove members
+  type: http
+  seq: 7
+}
+
+patch {
+  url: {{baseUrl}}/Groups/{{groupId}}
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/scim+json
+}
+
+body:json {
+  {
+    "schemas": ["urn:ietf:params:scim:api:messages:2.0:PatchOp"],
+    "Operations": [
+      { "op": "Add", "path": "members", "value": [ { "value": "{{member2}}" }, { "value": "{{member3}}" } ] },
+      { "op": "Remove", "path": "members", "value": [ { "value": "{{member1}}" } ] }
+    ]
+  }
+}
+
+tests {
+  test("status is 204", function () {
+    expect(res.status).to.equal(204);
+  });
+}

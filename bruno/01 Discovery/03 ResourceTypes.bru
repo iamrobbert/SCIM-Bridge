@@ -1,0 +1,31 @@
+meta {
+  name: ResourceTypes
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/ResourceTypes
+  body: none
+  auth: inherit
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("User and Group", function () {
+    expect(res.body.Resources.map(r => r.id)).to.include.members(["User", "Group"]);
+  });
+
+  test("User declares the enterprise extension", function () {
+    const user = res.body.Resources.find(r => r.id === "User");
+    expect(user.schemaExtensions.map(e => e.schema)).to.include("urn:ietf:params:scim:schemas:extension:enterprise:2.0:User");
+  });
+}
+
+docs {
+  Built from what the connector declares (IScimSchemaSource). The in-memory connector declares nothing,
+  so it gets the RFC 7643 defaults: core User with the enterprise extension, and core Group.
+}

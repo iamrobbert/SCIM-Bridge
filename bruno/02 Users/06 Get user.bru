@@ -1,0 +1,25 @@
+meta {
+  name: Get user
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/Users/{{userId}}
+  body: none
+  auth: inherit
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("userName", function () {
+    expect(res.body.userName).to.equal(bru.getVar("userName"));
+  });
+
+  test("enterprise extension kept", function () {
+    expect(res.body["urn:ietf:params:scim:schemas:extension:enterprise:2.0:User"].department).to.equal("Sales");
+  });
+}

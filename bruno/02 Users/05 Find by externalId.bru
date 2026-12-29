@@ -1,0 +1,25 @@
+meta {
+  name: Find by externalId
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/Users?filter=externalId eq "{{externalId}}"
+  body: none
+  auth: inherit
+}
+
+params:query {
+  filter: externalId eq "{{externalId}}"
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("one match", function () {
+    expect(res.body.totalResults).to.equal(1);
+  });
+}

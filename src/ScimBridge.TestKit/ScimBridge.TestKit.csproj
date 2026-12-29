@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <Description>Conformance tests for SCIM Bridge connectors (xUnit v3). Derive from UserConnectorConformanceTests, GroupConnectorConformanceTests and EntraProvisioningConformanceTests to check that a connector behaves the way Entra ID's provisioning service expects.</Description>
+    <PackageTags>scim;entra;provisioning;connector;testing;xunit</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="xunit.v3.extensibility.core" Version="4.0.3" />
+    <PackageReference Include="xunit.v3.assert" Version="4.0.3" />
+    <PackageReference Include="Microsoft.AspNetCore.TestHost" Version="10.0.15" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ScimBridge.Core\ScimBridge.Core.csproj" />
+  </ItemGroup>
+</Project>

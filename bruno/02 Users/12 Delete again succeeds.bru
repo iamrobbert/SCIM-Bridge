@@ -1,0 +1,21 @@
+meta {
+  name: Delete again succeeds
+  type: http
+  seq: 12
+}
+
+delete {
+  url: {{baseUrl}}/Users/{{userId}}
+  body: none
+  auth: inherit
+}
+
+tests {
+  test("status is 204", function () {
+    expect(res.status).to.equal(204);
+  });
+}
+
+docs {
+  Deletes are idempotent because Entra retries.
+}

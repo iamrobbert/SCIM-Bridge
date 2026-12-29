@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <Description>The SCIM 2.0 server for SCIM Bridge: /Users, /Groups and discovery endpoints, the full filter grammar, PATCH with Entra ID's quirks, paging, RFC 7644 errors, bearer and JWT auth, and correlation-id logging. Add a connector with AddScimBridge().AddConnector&lt;T&gt;() and map it with MapScim().</Description>
+    <PackageTags>scim;scim2;entra;azure-ad;provisioning;aspnetcore</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Azure.Identity" Version="1.21.0" />
+    <PackageReference Include="Cronos" Version="0.13.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.15" />
+    <!-- JwtBearer brings this in at 10.0.2, which has CVE-2026-128145; 10.0.16 is the first fixed version. -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ScimBridge.Abstractions\ScimBridge.Abstractions.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="ScimBridge.Core.Tests" />
+  </ItemGroup>
+</Project>

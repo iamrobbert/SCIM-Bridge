@@ -1,0 +1,30 @@
+meta {
+  name: Find by displayName (not there yet)
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/Groups?excludedAttributes=members&filter=displayName eq "{{groupName}}"
+  body: none
+  auth: inherit
+}
+
+params:query {
+  excludedAttributes: members
+  filter: displayName eq "{{groupName}}"
+}
+
+script:pre-request {
+  bru.setVar("groupName", `Sales ${bru.getVar("groupRun")}`);
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("no match", function () {
+    expect(res.body.totalResults).to.equal(0);
+  });
+}
