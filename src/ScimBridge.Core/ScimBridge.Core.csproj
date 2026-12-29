@@ -10,7 +10,7 @@
     <PackageReference Include="Cronos" Version="0.13.0" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.15" />
     <!-- JwtBearer brings this in at 10.0.2, which has CVE-2026-128145; 10.0.16 is the first fixed version. -->
-    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\ScimBridge.Abstractions\ScimBridge.Abstractions.csproj" />
