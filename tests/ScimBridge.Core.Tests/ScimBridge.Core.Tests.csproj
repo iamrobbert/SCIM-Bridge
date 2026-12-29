@@ -15,13 +15,9 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\ScimBridge.Core\ScimBridge.Core.csproj" />
-    <ProjectReference Include="..\..\src\ScimBridge.Connectors.Csv\ScimBridge.Connectors.Csv.csproj" />
     <ProjectReference Include="..\..\src\ScimBridge.Connectors.InMemory\ScimBridge.Connectors.InMemory.csproj" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\ScimBridge.TestKit\ScimBridge.TestKit.csproj" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="..\..\deploy\csv\users.csv" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

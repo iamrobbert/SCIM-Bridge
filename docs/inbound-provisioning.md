@@ -7,7 +7,7 @@ HR system ──▶ IUserImporter ──▶ import runner ──SCIM bulk, 50 us
               (connector)       (core, cron)
 ```
 
-A connector supports it by implementing `IUserImporter`; see [writing-a-connector.md](writing-a-connector.md#import-users-into-entra-optional). The CSV connector does only this: [its README](../src/ScimBridge.Connectors.Csv/README.md) has the columns.
+A connector supports it by implementing `IUserImporter`; see [writing-a-connector.md](writing-a-connector.md#import-users-into-entra-optional). The [CSV connector](https://github.com/iamrobbert/SCIM-Bridge.Connector.CSV-Inbound) does only this; its README has the columns.
 
 ## What a run does
 
@@ -32,10 +32,10 @@ The settings are in [configuration.md](configuration.md#import-into-entra).
 
 ## Try it first
 
-With `Inbound__DryRun=true` the bridge reads and checks the users and logs the counts, but sends nothing. It then needs no endpoint and no credentials. For the CSV connector:
+With `Inbound__DryRun=true` the bridge reads and checks the users and logs the counts, but sends nothing. It then needs no endpoint and no credentials. For example, in the [CSV connector's repository](https://github.com/iamrobbert/SCIM-Bridge.Connector.CSV-Inbound):
 
 ```bash
-docker compose -f deploy/docker-compose.csv.yml run --rm --build scim-bridge-csv import
+docker compose -f deploy/docker-compose.yml run --rm --build scim-bridge-csv import
 ```
 
 ## Schedule it
