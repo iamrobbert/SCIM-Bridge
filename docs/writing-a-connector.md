@@ -102,7 +102,7 @@ public async IAsyncEnumerable<ScimUser> ImportUsersAsync(ScimRequestContext cont
 - Put the manager's id in the target in the enterprise extension's `manager.value`.
 - Leave `UserName` empty if the target has no login name.
 
-`UserImporterConformanceTests` in the TestKit checks these rules. The [CSV connector](https://github.com/iamrobbert/SCIM-Bridge.Connector.CSV-Inbound) is a complete example.
+`UserImporterConformanceTests` in the TestKit checks these rules. `InMemoryConnector` in `src/ScimBridge.Connectors.InMemory` is an example.
 
 ## 4. Errors
 
