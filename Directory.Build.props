@@ -19,6 +19,7 @@
     <PackageProjectUrl>https://github.com/iamrobbert/SCIM-Bridge</PackageProjectUrl>
     <RepositoryUrl>https://github.com/iamrobbert/SCIM-Bridge</RepositoryUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>logo-128.png</PackageIcon>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);CS1591</NoWarn>
     <EnablePackageValidation>true</EnablePackageValidation>
