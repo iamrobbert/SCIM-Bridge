@@ -8,9 +8,6 @@
     <Project Path="src/ScimBridge.Core/ScimBridge.Core.csproj" />
     <Project Path="src/ScimBridge.TestKit/ScimBridge.TestKit.csproj" />
   </Folder>
-  <Folder Name="/templates/">
-    <Project Path="templates/ScimBridge.Templates/ScimBridge.Templates.csproj" />
-  </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/ScimBridge.Core.Tests/ScimBridge.Core.Tests.csproj" />
   </Folder>

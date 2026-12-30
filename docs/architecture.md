@@ -19,7 +19,7 @@ provisioning ───▶│  auth · filters · PATCH · paging · errors · lo
 | Contract | `src/ScimBridge.Abstractions` | `IUserConnector`, `IGroupConnector`, `IUserImporter`, `IScimSchemaSource`, `ScimUser`, `ScimGroup`, the parsed filter (`FilterNode`), `ScimException`. No ASP.NET Core dependency, so a connector library stays small. |
 | SCIM server | `src/ScimBridge.Core` | Endpoints, filter parser and evaluator, PATCH engine, paging and projection, authentication, error responses, correlation ids and request logging. Also the scheduled import into Entra. |
 | Conformance tests | `src/ScimBridge.TestKit` | xUnit v3 base classes every connector runs. See [testing.md](testing.md). |
-| Template | `templates/ScimBridge.Templates` | `dotnet new scimbridge-connector`: connector, host, tests. |
+| Template | [SCIM-Bridge.Connector.Template](https://github.com/iamrobbert/SCIM-Bridge.Connector.Template) | Its own repository, to start a connector from: connector, host, tests. |
 | Connector | e.g. `src/ScimBridge.Connectors.InMemory` | Implements the contract for one target. The in-memory one is the reference and the example used throughout these docs. |
 | Host | e.g. `hosts/ScimBridge.Host.InMemory` | A few lines of `Program.cs` plus a Dockerfile: wires the core to one connector. |
 

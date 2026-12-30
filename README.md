@@ -23,7 +23,6 @@ The SCIM work lives in NuGet packages, so a connector for a new target is a smal
 | `ScimBridge.Abstractions` | connector authors | `IUserConnector`, `IGroupConnector`, `ScimUser`/`ScimGroup`, `ScimException`, the parsed filter. No ASP.NET Core dependency. |
 | `ScimBridge.Core` | the host | The SCIM server: endpoints, filter grammar, PATCH (with Entra's quirks), paging, errors, auth, logging. `AddScimBridge().AddConnector<T>()` and `MapScim()`. |
 | `ScimBridge.TestKit` | connector tests | Conformance tests (xUnit v3) every connector runs: user and group behaviour, plus the full Entra HTTP provisioning cycle through the real core. |
-| `ScimBridge.Templates` | starting a connector | `dotnet new scimbridge-connector -n Acme`: connector, container host with Dockerfile, conformance tests. |
 
 A whole host:
 
@@ -45,7 +44,6 @@ The packages share one [SemVer](https://semver.org) version, which follows from 
 | Path | What it is |
 |---|---|
 | `src/ScimBridge.Abstractions`, `src/ScimBridge.Core`, `src/ScimBridge.TestKit` | The packages above. |
-| `templates/ScimBridge.Templates` | The `dotnet new` template. |
 | `src/ScimBridge.Connectors.InMemory` | Reference connector; passes the conformance suite. Holds state, so not for production. |
 | `bruno/` | Bruno collection for the SCIM API: discovery, Users and Groups CRUD, filters, PATCH and errors, with tests. Re-runnable against the in-memory host. |
 | `hosts/ScimBridge.Host.InMemory` | A bridge with no real target, for trying Entra provisioning and demos. Dockerfile, compose file and a `requests.http` to click through. One replica only; data is lost on restart. |
@@ -57,7 +55,7 @@ One image per target system. Connectors are compiled in, not loaded at runtime, 
 
 Full guide: [docs/writing-a-connector.md](docs/writing-a-connector.md).
 
-Start with `dotnet new scimbridge-connector -n <Target>`, or implement `IUserConnector` (and optionally `IGroupConnector`) yourself. The core does everything SCIM; a connector only maps resources:
+Start from the [connector template](https://github.com/iamrobbert/SCIM-Bridge.Connector.Template), or implement `IUserConnector` (and optionally `IGroupConnector`) yourself. The core does everything SCIM; a connector only maps resources:
 
 - Return the target's own id as the SCIM `id`. That removes any need for a mapping table.
 - `Query*Async` returns candidates. The core evaluates the filter exactly and pages afterwards, so narrow where the target can (`filter.TryGetRequiredEquality("userName", out var name)`) and otherwise return everything.

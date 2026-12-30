@@ -16,7 +16,7 @@ Start with the [project README](../README.md) for what SCIM Bridge is and a quic
 
 ## Build a connector
 
-- [Writing a connector](writing-a-connector.md): from `dotnet new scimbridge-connector` to a passing conformance suite.
+- [Writing a connector](writing-a-connector.md): from the connector template to a passing conformance suite.
 - [Connector mapping page template](connector-mapping-template.md): how every connector documents its attribute mapping.
 - [Testing](testing.md): core tests, the TestKit conformance suite, and the Bruno collection.
 - [Connector candidates](connector-candidates.md): applications people want to provision from Entra that have no SCIM of their own.
