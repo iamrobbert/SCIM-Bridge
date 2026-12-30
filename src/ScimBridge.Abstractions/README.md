@@ -15,4 +15,4 @@ builder.Services.AddScimBridge(builder.Configuration).AddConnector<MyConnector>(
 app.MapScim();
 ```
 
-Check a connector with `ScimBridge.TestKit`, or start one with `dotnet new scimbridge-connector` from `ScimBridge.Templates`.
+Check a connector with `ScimBridge.TestKit`, or start one from the [connector template](https://github.com/iamrobbert/SCIM-Bridge.Connector.Template).

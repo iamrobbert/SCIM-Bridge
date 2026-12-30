@@ -4,9 +4,7 @@ A connector maps SCIM users and groups onto one target system's API. The core do
 
 ## 1. Create the solution
 
-There are two ways to start, and both give you the same files. Use your target's name instead of `Acme`: letters and digits only, because it becomes part of class names and settings.
-
-**On GitHub:** open the [connector template](https://github.com/iamrobbert/SCIM-Bridge.Connector.Template), click **Use this template**, clone your new repository and name the connector:
+Open the [connector template](https://github.com/iamrobbert/SCIM-Bridge.Connector.Template), click **Use this template**, and clone your new repository. Then name the connector after your target, here `Acme`. Use letters and digits only, because the name becomes part of class names and settings:
 
 ```bash
 dotnet run rename.cs Acme
@@ -14,23 +12,14 @@ dotnet run rename.cs Acme
 
 This also removes the template's own license, so add yours. Then commit the result.
 
-**On your computer:**
+The SCIM Bridge packages come from nuget.org, and their version is `ScimBridgeVersion` in `Directory.Build.props`. Dependabot, set up in the template, opens a pull request in your repository when there is a new version.
 
-```bash
-dotnet new install ScimBridge.Templates
-dotnet new scimbridge-connector -n Acme
-```
-
-To try unreleased changes, pack this repository and use the packages from a local folder:
+To try unreleased changes to the packages, pack this repository and use them from a local folder. Set `ScimBridgeVersion` to the version you packed:
 
 ```bash
 dotnet pack -c Release -o ./artifacts
-dotnet new install ./artifacts/ScimBridge.Templates.*.nupkg
 dotnet nuget add source "$(pwd)/artifacts" -n scimbridge-local
-dotnet new scimbridge-connector -n Acme
 ```
-
-The template stamps its own version into the new solution (`ScimBridgeVersion` in `Directory.Build.props`), so the connector references SCIM Bridge packages of the same version as the template.
 
 You get:
 
