@@ -2,7 +2,7 @@
 
 ## Commit messages
 
-Use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/). CI checks the title and every commit of a pull request, because the next version and the changelog are made from them.
+Use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/). CI checks the title of a pull request. It becomes the commit on `main`, and the next version and the changelog are made from those commits.
 
 ```
 type(optional scope): description
