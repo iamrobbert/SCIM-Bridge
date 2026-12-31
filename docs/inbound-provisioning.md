@@ -19,11 +19,13 @@ Users that are not in the import are left alone. A leaver has to be in it with `
 
 A batch that Entra accepts is delivered, not yet applied. Whether each user was applied is in Entra's provisioning logs, 5 to 10 minutes later.
 
+A manager who is new in the same import can be missing on an employee at first, even when the provisioning logs say it was set. In our test the next import that included the employee filled it in.
+
 ## Set up Entra
 
 1. Enterprise applications → New application → create **API-driven provisioning to Microsoft Entra ID** (or the variant for on-premises Active Directory). Microsoft's steps: [configure the app](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/inbound-provisioning-api-configure-app).
 2. Set a **Notification Email**. Without it the job goes into quarantine as soon as it starts.
-3. Check the attribute mapping. `externalId` matches `employeeId` by default. If the target has no login name, let the mapping generate `userPrincipalName`.
+3. Check the attribute mapping. `externalId` matches `employeeId` by default. If the target has no login name, map both `userPrincipalName` and `mailNickname` to something else, because Entra skips every new user without them. For example, the expression `Join("", [externalId], "@", DefaultDomain())` for `userPrincipalName` and `externalId` for `mailNickname`. Save the mapping before the first import.
 4. Copy the **Provisioning API Endpoint** (Overview → View technical information) into `Inbound__Endpoint`.
 5. Give the bridge's identity the Microsoft Graph application permission `SynchronizationData-User.Upload` with admin consent: [grant access](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/inbound-provisioning-api-grant-access).
 6. Click **Start provisioning**.
