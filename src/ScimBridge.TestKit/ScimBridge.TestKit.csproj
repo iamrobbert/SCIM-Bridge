@@ -6,9 +6,9 @@
   </PropertyGroup>
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
-    <PackageReference Include="xunit.v3.extensibility.core" Version="4.0.3" />
-    <PackageReference Include="xunit.v3.assert" Version="4.0.3" />
-    <PackageReference Include="Microsoft.AspNetCore.TestHost" Version="10.0.15" />
+    <PackageReference Include="xunit.v3.extensibility.core" Version="4.0.4" />
+    <PackageReference Include="xunit.v3.assert" Version="4.0.4" />
+    <PackageReference Include="Microsoft.AspNetCore.TestHost" Version="10.0.16" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\ScimBridge.Core\ScimBridge.Core.csproj" />
